@@ -648,12 +648,12 @@ function pick(k){if(!WORLD[k])return;S.sel=k;save();for(const c of document.quer
 function vsCard(){const [n,,cur,sk]=WORLD[S.sel],v=wv(S.sel);const me=prodSum(),all=total();const r=me/v;
   const dots=(x,cls)=>`<div class="dots ${cls}">${Array.from({length:Math.min(240,Math.round(x/1e4))},(_,i)=>`<i style="animation-delay:${i*5}ms"></i>`).join('')}${x/1e4>240?'<em>+</em>':''}</div>`;
   const jp=S.sel=='JPN'?`<span class="lab">일본 · 연령·성별 미용 제품 지출 (1년 환산)</span><div class="bars">${JP.a.map((a,i)=>`<div class="br jp"><span>${a}</span><div style="display:grid;gap:2px"><i style="width:${JP.f[i]/6500*100}%;background:var(--sub)"></i><i style="width:${JP.m[i]/6500*100}%"></i></div><b>여 ${man(JP.f[i]*12*FX.JPY)} · 남 ${man(JP.m[i]*12*FX.JPY)}</b></div>`).join('')}</div>`:'';
-  $('dR').innerHTML=`<h3>ME VS ${esc(n)}</h3><p class="sample" style="margin:0">● 하나 = ₩10,000 · 1년 제품 구매비</p>
+  $('dR').innerHTML=`<h3>1년 화장품 구매비</h3><p class="sample" style="margin:0">ME VS ${esc(n)} · ● 하나 = ₩10,000</p>
     <div class="dl"><span>${esc(n)} 1인 평균</span><b>${won(v)}</b></div>${dots(v,'')}
-    <div class="dl"><span>나의 제품 구매비</span><b>${won(me)}</b></div>${dots(me,'me')}
+    <div class="dl"><span>나의 화장품 구매비</span><b>${won(me)}</b></div>${dots(me,'me')}
     <p class="x">${me?r.toFixed(1)+'배':'—'}</p>
     <p style="margin:0">${me?`나는 ${esc(n)} 사람의 <b>${r.toFixed(1)}년치</b>를 1년에 써요. 세계 평균(${won(WAVG)})의 ${(me/WAVG).toFixed(1)}배예요.`:'스킨케어, 메이크업, 헤어 제품처럼 제품 구매 항목을 입력하면 비교할 수 있어요.'}</p>
-    ${jp}<p class="sample">출처: ${SRC[sk]}${S.sel=='JPN'?', Hot Pepper Beauty Academy':''}</p>`}
+    ${jp}`}
 function loadMap(){if(geo){drawMap();return}if(loading)return;loading=true;
   const add=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
   add('https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js').then(()=>add('https://cdnjs.cloudflare.com/ajax/libs/datamaps/0.5.9/datamaps.world.min.js')).then(()=>{
