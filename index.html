@@ -92,7 +92,6 @@ body[data-pg=intro] .hd nav button{color:#333}body[data-pg=intro] .hd nav button
   <h1 class="rv">HOW DOES IT COST<br>TO STAY YOU?</h1>
   <p class="sb rv d1">HOW MUCH DO YOU SPEND ON MAINTAINING YOUR BEAUTY?<br>DISCOVER HOW SMALL EXPENSES ADD UP OVER THE COURSE OF A YEAR.</p>
   <button class="go rv d2" data-go="routine">START / INPUT MY ROUTINE <i>↗️</i></button>
-  <p class="rn fr rv d3"><span style="left:calc(var(--u)*58)">RECEIPT NO. 0001</span><span style="left:calc(var(--u)*210)">/</span><span style="left:calc(var(--u)*242)">2026</span></p>
   <img class="fg figimg" alt="전신 인물 이미지">
 </div></section>
 
@@ -103,7 +102,7 @@ body[data-pg=intro] .hd nav button{color:#333}body[data-pg=intro] .hd nav button
 .fwrap{position:relative;height:90%;aspect-ratio:453/1572}
 .fwrap img,.fwrap svg{position:absolute;inset:0;width:100%;height:100%}
 .fwrap svg .hs{fill:transparent;stroke:transparent;cursor:pointer;transition:fill .25s,stroke .25s}
-.fwrap svg .hs.hi{fill:color-mix(in srgb,var(--sub) 28%,transparent);stroke:var(--sub);stroke-width:2.4;stroke-dasharray:5 4}
+.fwrap svg .hs.hi{fill:transparent;stroke:transparent}
 .tip{position:absolute;z-index:4;pointer-events:none;background:var(--deep);color:var(--on);padding:6px 10px;font-size:13px;white-space:nowrap;opacity:0;transform:translate(-50%,-140%);transition:opacity .15s}
 .tip.on{opacity:1}
 .areas{list-style:none;margin:20px 0 0;padding:0;border-top:1px solid var(--line)}
@@ -139,8 +138,7 @@ body[data-pg=intro] .hd nav button{color:#333}body[data-pg=intro] .hd nav button
 <style>
 #area .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px)}
 #area .t{font-size:clamp(52px,6.6vw,96px)}
-.zoom{position:relative;overflow:hidden;margin-top:clamp(24px,5vh,56px);height:clamp(380px,58dvh,560px);cursor:grab;touch-action:none}
-.zoom:active{cursor:grabbing}
+.zoom{position:relative;overflow:hidden;margin-top:clamp(24px,5vh,56px);height:clamp(380px,58dvh,560px)}
 .zoom img{position:absolute;left:0;top:0;transform-origin:0 0;transition:transform 1s cubic-bezier(.2,.7,.2,1);user-select:none;-webkit-user-drag:none;pointer-events:none}
 .zoom.drag img{transition:none}
 .zoom .sum{position:absolute;right:18px;bottom:16px;z-index:2;background:var(--paper);padding:8px 12px;font-size:13px}
@@ -197,7 +195,7 @@ body[data-pg=intro] .hd nav button{color:#333}body[data-pg=intro] .hd nav button
     <div class="cbox" id="cbox" hidden>
       <p>목록에 없는 루틴을 나만의 옵션으로 저장해요. 지금 입력한 비용과 주기가 함께 저장돼요.</p>
       <div class="crow"><input id="cN" maxlength="40" placeholder="예) 쌍꺼풀 테이프" aria-label="새 항목 이름">
-      <select id="cT" aria-label="종류"><option value="s">시술·서비스</option><option value="p">제품 구매</option><option value="c">옷·패션</option></select>
+      <select id="cT" aria-label="종류"><option value="s">시술·서비스</option><option value="p">제품 구매</option></select>
       <button class="btn" id="cAdd" type="button">옵션 저장</button><button class="btn ghost" id="cX" type="button">취소</button></div>
     </div>
     <span class="lab">1회 비용</span>
@@ -241,7 +239,6 @@ body[data-pg=intro] .hd nav button{color:#333}body[data-pg=intro] .hd nav button
   <div>
     <p class="crumb fr">NO. 03 / MY BEAUTY RECEIPT</p>
     <h2 class="t rv">EVERY LITTLE<br>THING ADDS UP.</h2>
-    <div class="panel crop rv d1"><img class="figimg" alt=""><span class="stamp fr">MAINTAINED</span></div>
   </div>
   <div class="paper slip rv d1" id="slip"></div>
 </div></section>
@@ -382,36 +379,37 @@ body[data-pg=intro] .hd nav button{color:#333}body[data-pg=intro] .hd nav button
 .side{margin-right:calc(-1*clamp(16px,3.4vw,48px));position:relative;overflow:visible!important}
 .side .st{position:sticky;top:0;height:calc(100dvh - 70px);display:grid;place-items:center;overflow:hidden}
 .side img{height:82%;width:auto;transition:transform .1s linear}
-.tape{position:absolute;left:12%;right:12%;bottom:0;background:var(--paper);overflow:hidden;font-size:12px;padding:0 16px;box-shadow:0 -10px 30px -20px #0005}
+.tape{width:min(76%,440px);max-height:82%;overflow-y:auto;background:var(--paper);font-size:13px;padding:22px 24px;box-shadow:0 30px 60px -40px #2a262b66}
+.tape h4{font:400 20px/1 "FR",monospace;letter-spacing:.06em;color:var(--deep);margin:0 0 12px;padding-bottom:12px;border-bottom:2px dashed var(--ink)}
 .tape p{margin:0;display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px dashed var(--line)}
 .tape p b{font-weight:400;white-space:nowrap}
-.essay{grid-column:1;padding-bottom:30vh}
-.essay p{font-size:clamp(16px,1.5vw,19px);line-height:1.9;max-width:44ch;margin:0 0 22vh;opacity:.12;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.essay{grid-column:1;padding:8vh 0 6vh}
+.essay p{font-size:clamp(16px,1.5vw,19px);line-height:1.8;max-width:46ch;margin:0 0 56px;opacity:.06;transform:translateY(36px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
 .essay p.in{opacity:1;transform:none}
 .essay b{color:var(--sub)}
+.essay .fin{margin-top:90px;color:var(--sub);font-size:15px}.essay .fin .fr{font-size:clamp(22px,2.4vw,30px);color:var(--deep)}
 .essay .q{font:400 clamp(20px,2.2vw,28px)/1.5 "FR","Nanum Gothic Coding",monospace;color:var(--deep)}
 .end{font-size:13px;color:var(--sub);word-spacing:.6em;margin-top:40px}
 .scr{font-size:12px;color:var(--sub);margin-top:40px;animation:bob 1.6s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(6px)}}
-@media(max-width:820px){#reflect .top{grid-template-columns:minmax(0,1fr)}.side{display:none}.essay p{opacity:1;transform:none;margin-bottom:40px}}
+@media(max-width:820px){#reflect .top{grid-template-columns:minmax(0,1fr)}.side{display:none}.essay p{margin-bottom:40px}}
 </style>
 <section class="pg" id="reflect" aria-label="마무리"><div class="top">
   <div>
     <p class="crumb fr">NO. 08 / A REFLECTION</p>
     <h2 class="t rv">THE COST OF<br>STAYING YOU.</h2>
-    <p class="rl rv d1">꾸밈의 비용은 단지 가격표에 적힌 숫자만은 아닙니다.<br>당신의 반복, 선택, 그리고 그것이 쌓인 기록입니다.</p>
+    <p class="rl rv d1"><b style="font-weight:700;color:var(--deep)">지금의 나를 유지한다는 것.</b><br>당신이 아름다움을 위해 사용하는 비용은 가격표에 적힌 숫자 그 이상을 말해줍니다.<br>당신이 반복해 온 행동과 선택, 그리고 그 선택들이 쌓여 만들어진 기록.</p>
     <button class="btn rv d2" data-go="intro" data-reset>RESTART THE EXPERIENCE ↗</button>
     <p class="scr fr">SCROLL ↓ TO READ YOUR RECEIPT</p>
     <div class="essay" id="essay"></div>
-    <button class="btn" data-go="intro">RESTART THE EXPERIENCE ↗</button>
-    <p class="end fr">MY BEAUTY RECEIPT / END OF RECEIPT</p>
+    <button class="btn" data-go="intro" style="margin-bottom:80px">RESTART THE EXPERIENCE ↗</button>
   </div>
-  <div class="side panel"><div class="st"><img class="figimg" alt="" id="outImg"><div class="tape" id="tape"></div></div></div>
+  <div class="side panel"><div class="st"><div class="tape" id="tape"></div></div></div>
 </div></section>
 
 </main>
 
-<div class="foot"><span class="no fr" id="no"></span><button class="btn ghost" id="prev" aria-label="이전">← PREV</button><button class="btn" id="next">NEXT →</button></div>
+<div class="foot"><button class="btn ghost" id="prev" aria-label="이전">← PREV</button><button class="btn" id="next">NEXT →</button></div>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -436,13 +434,11 @@ const AREAS=[
  {id:'nail',en:'NAIL',ko:'손·네일',fx:414,fy:862,z:4.6,shape:'<circle cx="34" cy="858" r="46"/><circle cx="419" cy="858" r="46"/>',
   pre:[P('젤네일',60000,'4w'),P('젤 페디큐어',55000,'6w'),P('젤 제거·연장',20000,'3m'),P('핸드크림·큐티클 오일',15000,'2m','p')]},
  {id:'body',en:'BODY',ko:'바디',fx:226,fy:700,z:1.3,shape:'<path d="M95 300Q226 282 357 300L392 600 378 760 332 1300H122L74 760 62 600Z"/>',
-  pre:[P('필라테스',150000,'1m'),P('헬스장',70000,'1m'),P('PT',70000,'1w'),P('다이어트약 처방',150000,'1m'),P('단백질·보충제',60000,'1m','p'),P('식단 도시락',200000,'1m','p'),P('바디 왁싱',60000,'6w'),P('바디케어 제품',30000,'2m','p')]},
- {id:'style',en:'STYLE',ko:'옷·신발',fx:226,fy:1440,z:3.6,shape:'<rect x="112" y="1300" width="230" height="272" rx="20"/>',
-  pre:[P('옷',120000,'1m','c'),P('신발',120000,'4m','c'),P('가방·액세서리',300000,'6m','c'),P('향수',150000,'6m','p')]}
+  pre:[P('필라테스',150000,'1m'),P('헬스장',70000,'1m'),P('PT',70000,'1w'),P('다이어트약 처방',150000,'1m'),P('단백질·보충제',60000,'1m','p'),P('식단 도시락',200000,'1m','p'),P('바디 왁싱',60000,'6w'),P('바디케어 제품',30000,'2m','p'),P('향수',150000,'6m','p')]}
 ];
 const AM=Object.fromEntries(AREAS.map(a=>[a.id,a]));
 const IW=453,IH=1572;
-const SAMPLE=[['hair','뿌리염색',80000,'6w'],['hair','커트',35000,'2m'],['eyes','속눈썹펌',50000,'6w'],['eyes','컬러렌즈',25000,'1m'],['lips','입술필러 (국산)',80000,'5m'],['skin','피부관리실',90000,'1m'],['skin','스킨케어 제품',60000,'1m'],['nail','젤네일',60000,'4w'],['body','필라테스',150000,'1m'],['style','옷',120000,'1m'],['style','신발',120000,'4m']];
+const SAMPLE=[['hair','뿌리염색',80000,'6w'],['hair','커트',35000,'2m'],['eyes','속눈썹펌',50000,'6w'],['eyes','컬러렌즈',25000,'1m'],['lips','입술필러 (국산)',80000,'5m'],['skin','피부관리실',90000,'1m'],['skin','스킨케어 제품',60000,'1m'],['nail','젤네일',60000,'4w'],['body','필라테스',150000,'1m']];
 const EQ=[['MacBook Air',1590000,'대','M3 4h16v10H3zM1 15h20v2H1z'],['iPhone',1550000,'대','M8 1h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2zM10 16h2'],['유럽 왕복 항공권',1400000,'번','M2 12l8-2 5-8h2l-2 8 5 1 2-2h1l-1 4 1 4h-1l-2-2-5 1 2 8h-2l-5-8-8-2z'],['제주 2박 3일 여행',500000,'번','M2 18h18M5 18l4-9 3 5 2-3 4 7']];
 const MW=10320;
 const FX={USD:1395,EUR:1629,JPY:8.8};
@@ -467,11 +463,14 @@ const once=()=>S.items.filter(i=>i.c=='once').reduce((s,i)=>s+i.p,0);
 let S;try{S=JSON.parse(localStorage.getItem('mbr-v2'))}catch(e){}
 if(!S||!Array.isArray(S.items))S={items:[],yr:10,g:'f',r:'서울',tab:'world',sel:'KOR'};
 if(!S.custom)S.custom={};
-for(const i of S.items)if(i.area=='style'&&['옷','신발','가방·액세서리'].includes(i.n))i.t='c';
+S.items=S.items.filter(i=>i.area!='style'&&i.t!='c');for(const i of S.items)if(i.n=='향수')i.area='body';delete S.custom.style;
 const save=()=>{try{localStorage.setItem('mbr-v2',JSON.stringify(S))}catch(e){}};
 const total=()=>S.items.reduce((s,i)=>s+yr(i),0);
 const areaSum=id=>S.items.filter(i=>i.area==id).reduce((s,i)=>s+yr(i),0);
-const tSum=t=>S.items.filter(i=>i.t==t).reduce((s,i)=>s+yr(i),0);const prodSum=()=>tSum('p');
+const tSum=t=>S.items.filter(i=>i.t==t).reduce((s,i)=>s+yr(i),0);
+const NONCOS=['단백질·보충제','식단 도시락','컬러렌즈','고데기·드라이기'];
+const prodSum=()=>S.items.filter(i=>i.t=='p'&&!NONCOS.includes(i.n)).reduce((s,i)=>s+yr(i),0);
+const kSum=()=>prodSum()+S.items.filter(i=>i.area=='hair'&&i.t=='s').reduce((s,i)=>s+yr(i),0);
 let tt;const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)};
 function count(el,to,dur=900){const from=+el.dataset.v||0;el.dataset.v=to;const t0=performance.now();
   const f=t=>{const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);el.textContent=num(from+(to-from)*e);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
@@ -492,7 +491,7 @@ function go(id,opt={}){
   $('prev').style.visibility=id=='intro'?'hidden':'visible';
   $('next').style.display=id=='reflect'?'none':'';
   const lab={intro:'01',routine:'02',area:'02.'+(AREAS.findIndex(a=>a.id==curArea)+1),receipt:'03',annual:'04',whatif:'05',decade:'06',data:'07',reflect:'08'}[id];
-  $('no').textContent='NO. '+lab+' / 08';
+
   ({routine:rRoutine,area:()=>rArea(opt),receipt:rReceipt,annual:rAnnual,whatif:rWhat,decade:rDecade,data:rData,reflect:rReflect}[id]||(()=>{}))();
 }
 function step(d){
@@ -505,7 +504,7 @@ document.addEventListener('keydown',e=>{if(/INPUT|SELECT|TEXTAREA/.test(e.target
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h&&(STEPS.includes(h)||AM[h])&&h!==(cur=='area'?curArea:cur))go(h)});
 
 /* ---------- routine: hover → highlight, click → zoom ---------- */
-$('hot').innerHTML=['body','style','skin','hair','eyes','lips','nail'].map(k=>AM[k]).map(a=>`<g class="hs" data-a="${a.id}">${a.shape}</g>`).join('');
+$('hot').innerHTML=['body','skin','hair','eyes','lips','nail'].map(k=>AM[k]).map(a=>`<g class="hs" data-a="${a.id}">${a.shape}</g>`).join('');
 function hi(id){for(const g of $('hot').querySelectorAll('.hs'))g.classList.toggle('hi',g.dataset.a==id);for(const b of $('areas').querySelectorAll('button'))b.classList.toggle('hi',b.dataset.go==id)}
 $('hot').addEventListener('pointermove',e=>{const g=e.target.closest('.hs');const t=$('tip');if(!g){t.classList.remove('on');hi(null);return}
   const a=AM[g.dataset.a],r=$('fwrap').getBoundingClientRect(),s=areaSum(a.id);
@@ -527,10 +526,6 @@ function place(fx,fy,z,anim=true){const box=$('zoom'),img=$('zimg');const H=box.
   const tx=box.clientWidth/2-fx*s*z+pan.x,ty=box.clientHeight/2-fy*s*z+pan.y;
   box.classList.toggle('drag',!anim);img.style.transform=`translate(${tx}px,${ty}px) scale(${z})`}
 function zoomIn(){const a=AM[curArea];pan={x:0,y:0};place(IW/2,IH/2,1,false);requestAnimationFrame(()=>requestAnimationFrame(()=>place(a.fx,a.fy,a.z)))}
-{let d=null;const z=$('zoom');
- z.addEventListener('pointerdown',e=>{d={x:e.clientX-pan.x,y:e.clientY-pan.y};z.setPointerCapture(e.pointerId)});
- z.addEventListener('pointermove',e=>{if(!d)return;pan={x:e.clientX-d.x,y:e.clientY-d.y};const a=AM[curArea];place(a.fx,a.fy,a.z,false)});
- const up=()=>{if(!d)return;d=null;pan={x:0,y:0};const a=AM[curArea];place(a.fx,a.fy,a.z)};z.addEventListener('pointerup',up);z.addEventListener('pointercancel',up)}
 addEventListener('resize',()=>{if(cur=='area'){const a=AM[curArea];place(a.fx,a.fy,a.z,false)}});
 const toT=p=>Math.min(100,Math.sqrt(p/1e6)*100),toP=t=>Math.round((t/100)**2*1e6/1000)*1000;
 $('pills').innerHTML=CY.map(c=>`<button class="pill" data-c="${c[0]}" aria-pressed="false">${c[1]}</button>`).join('')+'<button class="pill" data-c="once" aria-pressed="false">없음 (1회성)</button><button class="pill plus" data-c="x" aria-pressed="false">+ 직접 입력</button>';
@@ -562,7 +557,7 @@ function rChips(){const o=opts();$('dl').innerHTML=o.map(p=>`<option value="${es
 $('chips').addEventListener('click',e=>{const rm=e.target.closest('[data-rmc]');
   if(rm){e.stopPropagation();S.custom[curArea]=(S.custom[curArea]||[]).filter(o=>o.n!==rm.dataset.rmc);save();rChips();return}
   const c=e.target.closest('.chip');if(!c)return;
-  if(c.dataset.plus){$('cbox').hidden=false;$('cN').value=F.n&&!opts().some(o=>o.n==F.n)?F.n:'';$('cT').value=curArea=='style'?'c':'s';$('cN').focus();return}
+  if(c.dataset.plus){$('cbox').hidden=false;$('cN').value=F.n&&!opts().some(o=>o.n==F.n)?F.n:'';$('cT').value='s';$('cN').focus();return}
   const p=opts().find(x=>x.n==c.dataset.n);if(!p)return;F={n:p.n,p:p.p,c:p.c};syncForm()});
 $('cX').onclick=()=>{$('cbox').hidden=true};
 $('cAdd').onclick=()=>{const n=$('cN').value.trim().slice(0,40);if(!n){$('cN').focus();return}
@@ -578,7 +573,7 @@ $('pills').addEventListener('click',e=>{const b=e.target.closest('.pill');if(!b)
 $('addB').onclick=()=>{const n=F.n.trim();if(!n){$('fN').focus();toast('관리 항목 이름을 적어주세요');return}
   const pr=opts().find(x=>x.n==n);
   if(editId){const it=S.items.find(x=>x.id==editId);Object.assign(it,{n,p:F.p,c:F.c,t:pr?pr.t:it.t});editId=null;save();toast(n+' 수정됨');go('receipt');return}
-  S.items.push({id:Math.random().toString(36).slice(2),area:curArea,n,p:F.p,c:F.c,t:pr?pr.t:(curArea=='style'?'c':'s')});save();rMine();
+  S.items.push({id:Math.random().toString(36).slice(2),area:curArea,n,p:F.p,c:F.c,t:pr?pr.t:'s'});save();rMine();
   toast(F.c=='once'?`${n} 추가됨 · 1회성 ${won(F.p)}`:`${n} 추가됨 · 1년 ${won(F.p*cyc(F.c)[2])} · 전체 ${won(total())}`)};
 $('mine').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;S.items=S.items.filter(i=>i.id!==b.dataset.del);save();rMine()});
 
@@ -698,7 +693,7 @@ const KSURV=['seoul','gyeonggi','incheon','busan','daegu','jeju'];
 const COS_M=(.261*1.5+.278*4+.356*7.5+.106*13)*1e4,HAIR_Y=300000,CLOTH_Y=KP.cloth;
 const GF={a:1,f:(.144*1.5+.30*4+.428*7.5+.128*13)*1e4/COS_M,m:(.504*1.5+.231*4+.205*7.5+.06*13)*1e4/COS_M};
 const AF={a:1,'10':(.968*1.5+.032*4)*1e4/COS_M,'20':(.303*1.5+.364*4+.242*7.5+.091*13)*1e4/COS_M,'30':(.176*1.5+.311*4+.387*7.5+.126*13)*1e4/COS_M,'40':(.209*1.5+.338*4+.381*7.5+.072*13)*1e4/COS_M,'50':(.105*1.5+.079*4+.553*7.5+.263*13)*1e4/COS_M};
-function krVal(k){const cos=COS_M*12*GF[S.kg||'a']*AF[S.ka||'a'];const r=KR[k][4];return {all:(cos+HAIR_Y+CLOTH_Y)*r,cos:cos*r,hair:HAIR_Y*r,cloth:CLOTH_Y*r}}
+function krVal(k){const cos=COS_M*12*GF[S.kg||'a']*AF[S.ka||'a'];const r=KR[k][4];return {all:(cos+HAIR_Y)*r,cos:cos*r,hair:HAIR_Y*r,cloth:CLOTH_Y*r}}
 const KOUT=[[126.1,37.75],[126.7,37.95],[127.1,38.27],[127.6,38.32],[128.1,38.33],[128.36,38.62],[128.6,38.2],[128.95,37.75],[129.2,37.4],[129.36,37.0],[129.45,36.5],[129.4,36.0],[129.57,35.98],[129.35,35.5],[129.15,35.12],[128.6,34.95],[128.2,34.85],[127.8,34.72],[127.4,34.6],[127.0,34.45],[126.6,34.3],[126.3,34.38],[126.25,34.8],[126.4,35.1],[126.48,35.6],[126.62,36.0],[126.5,36.4],[126.15,36.7],[126.45,37.0],[126.72,37.2],[126.6,37.45],[126.38,37.62]];
 const KG={x0:125.95,x1:129.75,y0:38.7,y1:33.05,st:.05};let kgrid=null,khov=null;
 function inPoly(x,y,P){let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const [xi,yi]=P[i],[xj,yj]=P[j];if(((yi>y)!=(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))c=!c}return c}
@@ -713,8 +708,7 @@ function rKorea(){if(!kgrid)buildKr();if(!KR[S.kr])S.kr='seoul';
     <select id="kA" aria-label="연령대"><option value="a">연령 전체</option><option value="10">10대</option><option value="20">20대</option><option value="30">30대</option><option value="40">40대</option><option value="50">50대 이상</option></select></div>
     <div class="panel map kmap" id="map"><canvas id="mc"></canvas><div class="tip fr" id="mt"></div></div>
     <p class="sample" style="margin:10px 0 0">지역을 누르면 그 지역 사람 1명이 1년 동안 외모를 유지하는 데 쓰는 돈과 나를 비교해요.</p>
-    <div class="clist" id="cl">${Object.entries(KR).map(([k,v])=>`<button class="chip${k==S.kr?' hi':''}" data-kr="${k}">${v[0]}</button>`).join('')}</div>
-    <p class="sample">출처: 화장품 소비자 360명 설문(한성대, 2024) 월평균 화장품 구매비 · 지역별 화장품 구매비 분포 조사 · 한국·일본 미용실 소비자 비교 연구(연간 미용 지출) · 국가데이터처 2024 가계동향조사(의류·신발) · 국가데이터처 2024 지역소득</p>`;
+    <div class="clist" id="cl">${Object.entries(KR).map(([k,v])=>`<button class="chip${k==S.kr?' hi':''}" data-kr="${k}">${v[0]}</button>`).join('')}</div>`;
   $('kG').value=S.kg||'a';$('kA').value=S.ka||'a';
   $('kG').onchange=e=>{S.kg=e.target.value;save();kCard()};$('kA').onchange=e=>{S.ka=e.target.value;save();kCard()};
   drawKr();kCard()}
@@ -725,7 +719,7 @@ function drawKr(){const cv=$('mc');if(!cv||!kgrid||S.tab!='korea')return;const r
   for(const [x,y,k] of kgrid){c.fillStyle=(k==S.kr||k==khov)?sub:ink;c.globalAlpha=k==S.kr||k==khov?1:.8;const rr=k==S.kr?rad*1.3:rad;c.beginPath();c.arc(ox+x*s,oy+y*s,rr,0,7);c.fill()}c.globalAlpha=1}
 function khit(e){const cv=$('mc');if(!cv||!cv._t)return null;const r=cv.getBoundingClientRect(),{s,ox,oy}=cv._t;const x=(e.clientX-r.left-ox)/s,y=(e.clientY-r.top-oy)/s;let b=null,bd=KG.st*1.2;
   for(const p of kgrid){const d=Math.hypot(p[0]-x,p[1]-y);if(d<bd){bd=d;b=p[2]}}return b}
-function kCard(){const k=S.kr,[n]=KR[k],v=krVal(k),me=total(),r=me/v.all;
+function kCard(){const k=S.kr,[n]=KR[k],v=krVal(k),me=kSum(),r=me/v.all;
   for(const c of document.querySelectorAll('#cl [data-kr]'))c.classList.toggle('hi',c.dataset.kr==k);
   const lab=[S.kg&&S.kg!='a'?(S.kg=='f'?'여성':'남성'):'',S.ka&&S.ka!='a'?(S.ka=='50'?'50대 이상':S.ka+'대'):''].filter(Boolean).join(' ');
   const dots=(x,cls)=>`<div class="dots ${cls}">${Array.from({length:Math.min(240,Math.round(x/2e4))},(_,i)=>`<i style="animation-delay:${i*5}ms"></i>`).join('')}${x/2e4>240?'<em>+</em>':''}</div>`;
@@ -743,17 +737,21 @@ new ResizeObserver(()=>{if(cur=='data'&&S.tab=='korea')drawKr()}).observe($('dL'
 
 /* ---------- reflect: scroll → reveal + sticky figure + tape accumulates ---------- */
 function rReflect(){const T=total();const items=[...S.items].sort((a,b)=>yr(b)-yr(a));const top=items[0];const mac=[...S.items].filter(i=>i.p>0).sort((a,b)=>b.p-a.p)[0];
-  const ps=[`1년에 <b>${won(T)}</b>. 이 돈으로 산 것은 물건이 아니라 <b>변하지 않음</b>에 가깝습니다. 머리카락은 자라고, 젤은 들뜨고, 피부는 원래대로 돌아옵니다. 유지란 계속 흐르는 몸을 일정한 주기로 되돌려 놓는 일입니다.`,
-   `낡은 판자를 하나씩 바꿔 끼운 배는 여전히 같은 배일까요? 세포도 손톱도 머리카락도 모두 바뀌지만, 거울 속 나는 그대로입니다. 우리가 매년 값을 치르며 지키는 것은 몸이라기보다 <b>‘나’라는 이미지의 연속성</b>일지도 모릅니다.`];
-  if(top)ps.push(`가장 큰 항목은 <b>${esc(top.n)}</b>입니다. 이것을 멈추면 1년에 <b>${won(yr(top))}</b>이 돌아옵니다. 그때 사라지는 것은 돈일까요, 지금의 나일까요?`);
-  if(mac)ps.push(`<b>${esc(mac.n)}</b>를 ${Math.ceil(1590000/mac.p)}번 받으면 맥북 한 대 값입니다. 맥북은 남지만, 관리는 다음 주기가 오면 처음부터 다시입니다. 유지의 비용은 쌓이지 않고 <b>갱신될 뿐</b>입니다.`);
-  ps.push(`그렇다고 이 돈이 낭비라는 뜻은 아닙니다. 유지한다는 것은 지금의 나를 매번 다시 선택한다는 뜻이기도 합니다. 그 선택이 너무 자연스러워서, 선택이었다는 사실을 잊고 있었을 뿐입니다.`);
-  $('essay').innerHTML=ps.map(p=>`<p>${p}</p>`).join('')+`<p class="q">내가 당연하게 반복하는 관리는 무엇인가?</p><p class="q">어떤 것을 멈추면 ‘내가 아니게’ 될까?</p><p class="q">나는 누구의 눈을 위해 유지하고 있을까?</p>`;
-  $('tape').innerHTML=(items.length?items:[{n:'아직 입력한 루틴이 없어요',p:0,c:'1y'}]).map(i=>`<p><span>${esc(i.n)}</span><b>${won(yr(i))}</b></p>`).join('')+`<p><span class="fr">TOTAL</span><b>${won(T)}</b></p>`;
+  const ps=[`<span class="q">1년에 ${num(T)}원.</span>`,
+   `당신이 지불한 비용은 무엇을 얻기 위함인가요?<br>머리카락 뿌리는 자라고, 손톱은 길어지며, 시술의 효과는 시간이 지나면서 옅어집니다.`,
+   `아름다움을 유지한다는 것은 시간의 흐름 속에서 끊임없이 변화하는 자신을 원하는 모습으로 가꾸는 일인지도 모릅니다.`,
+   `어쩌면 우리가 반복적으로 비용을 지불하며 지키고 있는 것은 외모 그 자체보다 <b>‘나’라고 인식하는 이미지</b>인가봅니다.`];
+  if(top)ps.push(`당신의 영수증에서 가장 큰 비중을 차지하는 항목은 <b>${esc(top.n)}</b>입니다.<br>그 비용을 지불함으로써 얻었던 만족감과 자신감은 어떤 가치를 지니고 있을까요?`);
+  ps.push(`각각의 지출은 익숙하고 사소하게 느껴지지만, 그것을 1년이라는 시간 위에 펼쳐놓으면 이전에는 보이지 않았던 소비의 규모가 드러납니다.`,
+   `그렇다고 이 비용이 불필요하거나 낭비라는 뜻은 아닙니다.<br>자신을 가꾸는 일은 즐거움이자 자기표현일 수 있으며, 자신의 이미지를 만들어가는 방식이기도 합니다. 다만 우리는 그것을 얼마나 자주 반복하고 있는지 잊고 있었을지도 모릅니다.`,
+   `이 영수증은 사소하게 지속해온 지출을 가시화하고, 그 안에 담긴 선택의 의미를 다시 바라보기 위한 기록입니다.`,
+   `아래의 질문에 고민해보며 앞으로의 현명한 소비와 자기관리에 가까워지기를 바랍니다.`);
+  $('essay').innerHTML=ps.map(p=>`<p>${p}</p>`).join('')+`<p class="q">나는 무엇을 유지하기 위해 반복적으로 비용을 지불하고 있을까?</p><p class="q">그 반복은 나에게 어떤 가치를 가져다주고 있을까?</p><p class="q">내가 유지하고자 하는 아름다움은 누구의 기준에서 비롯된 것일까?</p><p class="fin"><span class="fr">MY BEAUTY RECEIPT</span><br>아름다움을 위한 당신의 선택의 기록</p>`;
+  $('tape').innerHTML='<h4>MY BEAUTY RECEIPT</h4>'+(items.length?items:[{n:'아직 입력한 루틴이 없어요',p:0,c:'1y'}]).map(i=>`<p><span>${esc(i.n)}</span><b>${i.c=='once'?won(i.p):won(yr(i))}</b></p>`).join('')+`<p><span class="fr">TOTAL</span><b>${won(T)}</b></p>`;
   onRScroll()}
 function onRScroll(){const pg=$('reflect');const k=pg.scrollTop/Math.max(1,pg.scrollHeight-pg.clientHeight);
-  for(const p of $('essay').children){const r=p.getBoundingClientRect();if(r.top<innerHeight*.78)p.classList.add('in')}
-  $('tape').style.height=(k*60)+'%';$('outImg').style.transform=`translateY(${-k*6}%) scale(${1-k*.12})`}
+  const vh=pg.clientHeight,top0=pg.getBoundingClientRect().top;for(const p of $('essay').children){const r=p.getBoundingClientRect();p.classList.toggle('in',r.top-top0<vh*.82)}
+}
 $('reflect').addEventListener('scroll',onRScroll,{passive:true});
 
 const h=location.hash.slice(1);go(h&&(STEPS.includes(h)||AM[h])?h:'intro');
