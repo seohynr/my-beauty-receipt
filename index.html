@@ -379,7 +379,15 @@ body[data-pg=intro] .hd nav button{color:#333}body[data-pg=intro] .hd nav button
 .side{margin-right:calc(-1*clamp(16px,3.4vw,48px));position:relative;overflow:visible!important}
 .side .st{position:sticky;top:0;height:calc(100dvh - 70px);display:grid;place-items:center;overflow:hidden}
 .side img{height:82%;width:auto;transition:transform .1s linear}
-.tape{width:min(76%,440px);max-height:82%;overflow-y:auto;background:var(--paper);font-size:13px;padding:22px 24px;box-shadow:0 30px 60px -40px #2a262b66}
+.prn{width:min(76%,440px);display:flex;flex-direction:column;align-items:stretch}
+.slot{height:16px;margin:0 -14px;border-radius:8px;background:var(--ink);position:relative;z-index:2;box-shadow:inset 0 -5px 0 #2226}
+.feed{overflow:hidden;margin-top:-6px;padding:0 0 40px}
+.tape{max-height:calc((100dvh - 70px)*.8 - 50px);overflow-y:auto;background:var(--paper);font-size:13px;padding:28px 24px 30px;box-shadow:0 30px 60px -40px #2a262b66;
+  -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/12px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/12px 100%}
+.tape.go{animation:print 2.6s steps(34,end) .25s both,buzz .09s linear .25s 29}
+@keyframes print{from{transform:translateY(-101%)}to{transform:none}}
+@keyframes buzz{0%,100%{translate:0 0}25%{translate:-1px 0}75%{translate:1px 0}}
+@media(prefers-reduced-motion:reduce){.tape.go{animation:none}}
 .tape h4{font:400 20px/1 "FR",monospace;letter-spacing:.06em;color:var(--deep);margin:0 0 12px;padding-bottom:12px;border-bottom:2px dashed var(--ink)}
 .tape p{margin:0;display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px dashed var(--line)}
 .tape p b{font-weight:400;white-space:nowrap}
@@ -403,7 +411,7 @@ body[data-pg=intro] .hd nav button{color:#333}body[data-pg=intro] .hd nav button
     <div class="essay" id="essay"></div>
     <button class="btn" data-go="intro" style="margin-bottom:80px">RESTART THE EXPERIENCE ↗</button>
   </div>
-  <div class="side panel"><div class="st"><div class="tape" id="tape"></div></div></div>
+  <div class="side panel"><div class="st"><div class="prn"><div class="slot"></div><div class="feed"><div class="tape" id="tape"></div></div></div></div></div>
 </div></section>
 
 </main>
@@ -747,6 +755,7 @@ function rReflect(){const T=total();const items=[...S.items].sort((a,b)=>yr(b)-y
    `아래의 질문에 고민해보며 앞으로의 현명한 소비와 자기관리에 가까워지기를 바랍니다.`);
   $('essay').innerHTML=ps.map(p=>`<p>${p}</p>`).join('')+`<p class="q">나는 무엇을 유지하기 위해 반복적으로 비용을 지불하고 있을까?</p><p class="q">그 반복은 나에게 어떤 가치를 가져다주고 있을까?</p><p class="q">내가 유지하고자 하는 아름다움은 누구의 기준에서 비롯된 것일까?</p><p class="fin"><span class="fr">MY BEAUTY RECEIPT</span><br>아름다움을 위한 당신의 선택의 기록</p>`;
   $('tape').innerHTML='<h4>MY BEAUTY RECEIPT</h4>'+(items.length?items:[{n:'아직 입력한 루틴이 없어요',p:0,c:'1y'}]).map(i=>`<p><span>${esc(i.n)}</span><b>${i.c=='once'?won(i.p):won(yr(i))}</b></p>`).join('')+`<p><span class="fr">TOTAL</span><b>${won(T)}</b></p>`;
+  const tp=$('tape');tp.classList.remove('go');tp.scrollTop=0;void tp.offsetWidth;tp.classList.add('go');
   onRScroll()}
 function onRScroll(){const pg=$('reflect');const k=pg.scrollTop/Math.max(1,pg.scrollHeight-pg.clientHeight);
   const vh=pg.clientHeight,top0=pg.getBoundingClientRect().top;for(const p of $('essay').children){const r=p.getBoundingClientRect();p.classList.toggle('in',r.top-top0<vh*.82)}
